@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday 🕯️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#09050c;
+  --candle:#ffbe6a;
+  --rose:#e8a0b4;
+  --gold:#d4a843;
+  --cream:#fff8f0;
+  --soft:#b89aa8;
+  --deep:#1a0818;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden;}
+
+/* ══ SHARED ══════════════════════════════════ */
+.page{
+  min-height:100vh;display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem 1.5rem;text-align:center;position:relative;overflow:hidden;
+}
+.page.active{display:flex;}
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+.fade-in{animation:fadeUp .8s cubic-bezier(.16,1,.3,1) both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+.next-btn{
+  margin-top:2rem;padding:.75rem 2.2rem;
+  background:transparent;
+  border:1px solid rgba(232,160,180,.4);
+  border-radius:50px;color:var(--rose);
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;
+  cursor:pointer;transition:all .3s;letter-spacing:.05em;
+}
+.next-btn:hover{background:rgba(232,160,180,.1);border-color:var(--rose);transform:translateY(-2px);}
+
+/* ══ PAGE 1 — CANDLE ════════════════════════ */
+#p1{background:radial-gradient(ellipse at 50% 60%,#1a0818 0%,#09050c 70%);}
+
+.candle-wrap{position:relative;margin-bottom:2.5rem;animation:floatC 4s ease-in-out infinite;}
+@keyframes floatC{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.candle-svg{width:65px;filter:drop-shadow(0 0 22px #ffbe6a99);}
+.flame{animation:flicker 1.6s ease-in-out infinite alternate;transform-origin:50% 100%;}
+@keyframes flicker{
+  0%{transform:scaleX(1) scaleY(1) rotate(-2deg);}
+  40%{transform:scaleX(.82) scaleY(1.12) rotate(3deg);}
+  100%{transform:scaleX(1.08) scaleY(.94) rotate(-1deg);}
+}
+.glow-aura{
+  position:absolute;top:50%;left:50%;width:160px;height:160px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#ffbe6a18 0%,transparent 70%);
+  animation:aura 2.8s ease-in-out infinite;z-index:-1;
+}
+@keyframes aura{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.4);}}
+
+.p1-label{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(.8rem,2vw,.9rem);letter-spacing:.4em;
+  color:var(--soft);margin-bottom:.6rem;
+}
+.p1-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,7vw,3.5rem);
+  color:var(--candle);
+  text-shadow:0 0 40px #ffbe6a44;
+  margin-bottom:1rem;line-height:1.1;
+}
+.p1-sub{font-size:.9rem;font-weight:300;color:var(--soft);max-width:340px;line-height:1.8;}
+
+.petal{position:fixed;pointer-events:none;z-index:0;animation:petalFall linear infinite;opacity:0;}
+@keyframes petalFall{0%{transform:translateY(-40px) rotate(0deg);opacity:.5;}100%{transform:translateY(108vh) rotate(400deg);opacity:0;}}
+
+/* secret dot */
+#secret-dot{
+  position:fixed;bottom:14px;right:14px;z-index:999;
+  width:22px;height:22px;border-radius:50%;
+  background:transparent;border:none;cursor:pointer;opacity:.015;
+}
+
+/* ══ PASSWORD MODAL ════════════════════════ */
+#pw-modal{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.82);backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+#pw-modal.open{display:flex;}
+.pw-box{
+  background:#130a10;border:1px solid rgba(232,160,180,.2);
+  border-radius:22px;padding:2.5rem 2rem;width:100%;max-width:340px;
+  text-align:center;box-shadow:0 0 80px #e8a0b410;
+  animation:popIn .3s cubic-bezier(.16,1,.3,1);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+.pw-box h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--candle);margin-bottom:.3rem;}
+.pw-box p{font-size:.8rem;color:var(--soft);margin-bottom:1.4rem;line-height:1.6;}
+.pw-box input{
+  width:100%;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);border-radius:10px;
+  color:#fff;font-size:1rem;letter-spacing:.2em;text-align:center;
+  padding:.75rem;outline:none;margin-bottom:.3rem;
+  font-family:'DM Sans',sans-serif;transition:border-color .2s;
+}
+.pw-box input:focus{border-color:rgba(255,190,106,.5);}
+.pw-err{font-size:.76rem;color:#e87a9a;height:1rem;margin-bottom:.8rem;}
+.pw-go{
+  width:100%;padding:.85rem;
+  background:linear-gradient(135deg,#b86820,#ffbe6a);
+  border:none;border-radius:11px;color:#1a0800;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;
+  cursor:pointer;transition:transform .15s,box-shadow .2s;
+  box-shadow:0 4px 20px #ffbe6a25;
+}
+.pw-go:hover{transform:translateY(-2px);box-shadow:0 8px 28px #ffbe6a40;}
+.pw-cancel{display:block;margin-top:.9rem;background:transparent;border:none;color:var(--soft);font-size:.77rem;cursor:pointer;text-decoration:underline;opacity:.6;}
+
+/* ══ PAGE 3 — BIRTHDAY + PHOTO ══════════════ */
+#p3{background:radial-gradient(ellipse at 50% 40%,#1f0a1a 0%,#09050c 75%);}
+.photo-ring{
+  position:relative;width:150px;height:150px;margin:0 auto 2rem;
+}
+.photo-ring::before{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  background:conic-gradient(var(--candle),var(--rose),#b07aff,var(--candle));
+  animation:spin 4s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.photo-ring::after{content:'';position:absolute;inset:-1px;border-radius:50%;background:var(--bg);}
+.photo-ring img,.photo-placeholder{
+  position:absolute;inset:6px;border-radius:50%;
+  object-fit:cover;z-index:2;
+}
+.photo-placeholder{
+  background:linear-gradient(135deg,#3a1a2e,#2a1a3a);
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+}
+.bday-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.85rem;letter-spacing:.4em;color:var(--soft);margin-bottom:.5rem;}
+.bday-name{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(2.8rem,10vw,5.5rem);line-height:1;
+  color:var(--candle);text-shadow:0 0 50px #ffbe6a44;
+  margin-bottom:1.5rem;
+}
+.thin-line{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:0 auto 1.5rem;}
+.bday-msg{font-size:clamp(.95rem,2.2vw,1.08rem);font-weight:300;line-height:1.95;color:rgba(255,248,240,.75);max-width:500px;}
+.from-sig{margin-top:1.5rem;font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--rose);opacity:.85;}
+
+/* ══ PAGE 4 — SCRAPBOOK ════════════════════ */
+#p4{
+  background:#0d0810;
+  min-height:100vh;padding:3rem 1.5rem;
+  align-items:flex-start;justify-content:flex-start;
+  overflow-y:auto;
+}
+.scrap-title{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.8rem,5vw,2.8rem);color:var(--rose);
+  text-align:center;width:100%;margin-bottom:.5rem;
+}
+.scrap-sub{font-size:.85rem;color:var(--soft);text-align:center;width:100%;margin-bottom:2.5rem;}
+.scrapbook{
+  position:relative;width:100%;max-width:700px;
+  margin:0 auto;min-height:500px;
+}
+.polaroid{
+  position:relative;background:#fff;padding:12px 12px 40px;
+  box-shadow:0 8px 30px rgba(0,0,0,.5);
+  display:inline-block;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+  margin:10px;
+}
+.polaroid:hover{transform:scale(1.05) rotate(0deg) !important;box-shadow:0 16px 50px rgba(0,0,0,.6);}
+.polaroid .pol-img{
+  width:100%;aspect-ratio:1;
+  background:linear-gradient(135deg,#2a1520,#1a1535);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;overflow:hidden;
+}
+.polaroid .pol-img img{width:100%;height:100%;object-fit:cover;}
+.polaroid .pol-cap{
+  position:absolute;bottom:8px;left:0;right:0;
+  font-family:'Dancing Script',cursive;font-size:.95rem;
+  color:#333;text-align:center;padding:0 8px;
+}
+.scrap-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:1rem;justify-items:center;
+}
+
+/* ══ PAGE 5 — BALLOONS ═════════════════════ */
+#p5{background:linear-gradient(180deg,#0a0518 0%,#150a20 100%);}
+.balloon-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--rose);margin-bottom:.4rem;}
+.balloon-sub{font-size:.85rem;color:var(--soft);margin-bottom:2.5rem;}
+.balloons-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;max-width:600px;}
+.balloon{
+  position:relative;width:90px;height:110px;
+  cursor:pointer;animation:bobBalloon ease-in-out infinite alternate;
+  transition:transform .2s;
+}
+.balloon:nth-child(1){animation-duration:2.1s;}
+.balloon:nth-child(2){animation-duration:2.6s;animation-delay:.3s;}
+.balloon:nth-child(3){animation-duration:2.3s;animation-delay:.6s;}
+.balloon:nth-child(4){animation-duration:2.8s;animation-delay:.2s;}
+.balloon:nth-child(5){animation-duration:2.4s;animation-delay:.8s;}
+.balloon:nth-child(6){animation-duration:2.2s;animation-delay:.5s;}
+@keyframes bobBalloon{from{transform:translateY(0) rotate(-3deg);}to{transform:translateY(-14px) rotate(3deg);}}
+.balloon svg{width:100%;height:100%;}
+.balloon.popped{animation:none;pointer-events:none;}
+.balloon.popped svg{display:none;}
+.balloon.popped .pop-text{display:flex;}
+.pop-text{
+  display:none;
+  width:90px;height:90px;border-radius:50%;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  align-items:center;justify-content:center;
+  font-size:.72rem;text-align:center;padding:8px;
+  color:#fff;line-height:1.4;
+  animation:popShow .4s cubic-bezier(.16,1,.3,1);
+}
+@keyframes popShow{from{opacity:0;transform:scale(.5);}to{opacity:1;transform:scale(1);}}
+.balloon-progress{margin-top:1.5rem;font-size:.8rem;color:var(--soft);}
+#p5 .next-btn{margin-top:1rem;}
+
+/* ══ PAGE 6 — TREASURE HUNT ════════════════ */
+#p6{background:radial-gradient(ellipse at 30% 70%,#0f0a00 0%,#09050c 80%);}
+.hunt-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--gold);margin-bottom:.4rem;}
+.hunt-sub{font-size:.85rem;color:var(--soft);margin-bottom:2rem;}
+.clue-card{
+  background:rgba(212,168,67,.06);border:1px solid rgba(212,168,67,.2);
+  border-radius:18px;padding:2rem 1.8rem;max-width:460px;width:100%;
+  position:relative;
+}
+.clue-num{font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.3em;color:var(--gold);opacity:.7;margin-bottom:.5rem;}
+.clue-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,3vw,1.4rem);line-height:1.7;color:var(--cream);margin-bottom:1.5rem;}
+.clue-btn{
+  padding:.65rem 2rem;background:linear-gradient(135deg,#8a5a00,#d4a843);
+  border:none;border-radius:50px;color:#1a0800;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;
+  cursor:pointer;transition:all .2s;box-shadow:0 4px 18px #d4a84325;
+}
+.clue-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px #d4a84340;}
+.clue-dots{display:flex;gap:.5rem;justify-content:center;margin-top:1.5rem;}
+.clue-dot{width:8px;height:8px;border-radius:50%;background:rgba(212,168,67,.25);transition:background .3s;}
+.clue-dot.done{background:var(--gold);}
+
+.clue-input{
+  width:100%;background:rgba(255,255,255,.07);
+  border:1px solid rgba(212,168,67,.3);border-radius:10px;
+  color:#fff;font-family:'DM Sans',sans-serif;font-size:1rem;
+  padding:.7rem 1rem;outline:none;margin-bottom:.8rem;
+  transition:border-color .2s;text-align:center;
+}
+.clue-input:focus{border-color:rgba(212,168,67,.7);}
+.chances-row{display:flex;justify-content:center;gap:.5rem;margin-bottom:1rem;font-size:1.3rem;}
+.heart{transition:all .3s;}
+.heart.lost{filter:grayscale(1);opacity:.35;transform:scale(.85);}
+.mc-options{display:flex;flex-direction:column;gap:.6rem;margin-bottom:.8rem;}
+.mc-btn{
+  padding:.65rem 1.2rem;
+  background:rgba(212,168,67,.07);
+  border:1px solid rgba(212,168,67,.25);
+  border-radius:10px;color:var(--cream);
+  font-family:'DM Sans',sans-serif;font-size:.95rem;
+  cursor:pointer;transition:all .2s;text-align:left;
+}
+.mc-btn:hover{background:rgba(212,168,67,.15);border-color:var(--gold);}
+.mc-btn.correct{background:rgba(100,220,100,.15);border-color:#6ddc6d;color:#6ddc6d;pointer-events:none;}
+.mc-btn.wrong{background:rgba(220,80,80,.12);border-color:#dc5050;color:#dc7070;pointer-events:none;}
+.clue-feedback{font-size:.9rem;min-height:1.4rem;margin-top:.4rem;font-style:italic;transition:all .3s;}
+.clue-feedback.good{color:#6ddc6d;}
+.clue-feedback.bad{color:#e87a7a;}
+.clue-feedback.skip{color:#c8a060;}
+.task-card{
+  background:rgba(212,168,67,.06);border:1px solid rgba(212,168,67,.2);
+  border-radius:16px;padding:1.6rem 1.5rem;max-width:440px;width:100%;
+  margin-top:1.5rem;display:none;animation:fadeUp .6s both;
+}
+.task-label{font-size:.78rem;letter-spacing:.08em;color:var(--gold);opacity:.8;margin-bottom:.6rem;text-transform:uppercase;}
+.task-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;line-height:1.7;color:var(--cream);}
+/* ══ PAGE 7 — CONSTELLATION + SCROLL ═══════ */
+#p7{background:#020308;overflow:hidden;}
+#star-canvas{position:absolute;inset:0;z-index:0;}
+.const-content{position:relative;z-index:2;max-width:560px;width:100%;}
+.const-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--candle);margin-bottom:.4rem;}
+.const-sub{font-size:.82rem;color:var(--soft);margin-bottom:1.5rem;letter-spacing:.05em;}
+.star-map{
+  width:280px;height:280px;margin:0 auto 2rem;
+  position:relative;border-radius:50%;
+  border:1px solid rgba(255,255,255,.08);
+  background:radial-gradient(circle at 50% 50%,#0a0f1e 60%,#050810 100%);
+  box-shadow:0 0 60px rgba(100,150,255,.08);
+}
+.star-dot{position:absolute;border-radius:50%;background:#fff;animation:twinkStar linear infinite;}
+@keyframes twinkStar{0%,100%{opacity:.2;}50%{opacity:1;}}
+.constellation-line{position:absolute;background:rgba(255,255,255,.12);transform-origin:0 50%;}
+
+.royal-scroll{
+  background:linear-gradient(180deg,#1a1200 0%,#120d00 100%);
+  border:1px solid rgba(212,168,67,.3);
+  border-radius:4px;padding:2rem 1.8rem;
+  position:relative;max-width:460px;width:100%;margin:0 auto;
+  box-shadow:0 0 40px rgba(212,168,67,.1),inset 0 0 30px rgba(0,0,0,.5);
+}
+.scroll-top,.scroll-bottom{
+  height:18px;background:linear-gradient(90deg,#8a6000,#d4a843,#8a6000);
+  border-radius:2px;margin:-2rem -1.8rem;
+  box-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+.scroll-top{margin-bottom:1.5rem;}
+.scroll-bottom{margin-top:1.5rem;}
+.scroll-seal{font-size:2rem;margin-bottom:.8rem;animation:rotateSeal 8s linear infinite;}
+@keyframes rotateSeal{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+.scroll-decree{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(.9rem,2.5vw,1.05rem);line-height:1.9;color:#e8d080;
+}
+.scroll-name{font-size:clamp(1.3rem,4vw,1.8rem);color:var(--candle);font-weight:600;margin:.5rem 0;}
+.scroll-sig{font-family:'Dancing Script',cursive;font-size:1.1rem;color:var(--gold);margin-top:.8rem;opacity:.85;}
+
+/* ══ PAGE 8 — REAL GIFT ════════════════════ */
+#p8{background:radial-gradient(ellipse at 50% 50%,#0f0518 0%,#09050c 80%);}
+.gift-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--rose);margin-bottom:.4rem;}
+.gift-sub{font-size:.85rem;color:var(--soft);margin-bottom:2rem;}
+.gift-box-wrap{cursor:pointer;position:relative;display:inline-block;}
+.gift-box{font-size:6rem;animation:giftWiggle 2s ease-in-out infinite;display:block;filter:drop-shadow(0 0 20px rgba(232,160,180,.3));}
+@keyframes giftWiggle{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
+.gift-reveal{
+  display:none;
+  background:rgba(232,160,180,.06);border:1px solid rgba(232,160,180,.2);
+  border-radius:18px;padding:2rem 1.8rem;max-width:420px;width:100%;
+  animation:fadeUp .6s cubic-bezier(.16,1,.3,1);
+}
+.gift-reveal h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--rose);margin-bottom:.8rem;}
+.gift-reveal p{font-size:1rem;font-weight:300;line-height:1.85;color:rgba(255,248,240,.8);}
+.tap-hint{font-size:.78rem;color:var(--soft);margin-top:.8rem;animation:pulse2 2s ease-in-out infinite;}
+@keyframes pulse2{0%,100%{opacity:.5;}50%{opacity:1;}}
+
+/* ══ PAGE 9 — ENDING ═══════════════════════ */
+#p9{background:#020308;overflow:hidden;}
+#end-canvas{position:absolute;inset:0;z-index:0;}
+.ending-inner{position:relative;z-index:2;max-width:520px;}
+.end-greeting{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(.8rem,2vw,.9rem);
+  letter-spacing:.4em;text-transform:uppercase;color:var(--soft);
+  margin-bottom:.8rem;animation:fadeUp .9s .1s both;
+}
+.end-name{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(2.5rem,9vw,5rem);line-height:1;
+  color:var(--candle);text-shadow:0 0 60px #ffbe6a44;
+  animation:fadeUp .9s .3s both;margin-bottom:1.5rem;
+}
+.end-line{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:0 auto 1.5rem;animation:fadeUp .9s .5s both;}
+.end-quote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.05rem,2.8vw,1.3rem);line-height:1.85;
+  color:rgba(255,248,240,.75);animation:fadeUp .9s .7s both;
+}
+.end-sig{margin-top:1.8rem;font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--rose);animation:fadeUp .9s .9s both;opacity:.85;}
+.shooting-star{
+  position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;
+  animation:shoot linear infinite;
+}
+@keyframes shoot{
+  0%{transform:translateX(0) translateY(0) rotate(225deg);opacity:1;}
+  100%{transform:translateX(300px) translateY(300px) rotate(225deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<!-- ══ P1: CANDLE ══════════════════════════ -->
+<div class="page active" id="p1">
+  <div class="candle-wrap fade-in">
+    <div class="glow-aura"></div>
+    <svg class="candle-svg" viewBox="0 0 60 115" xmlns="http://www.w3.org/2000/svg">
+      <g class="flame">
+        <ellipse cx="30" cy="16" rx="7.5" ry="14" fill="#ffe566" opacity=".95"/>
+        <ellipse cx="30" cy="21" rx="4.5" ry="9" fill="#ffbe6a" opacity=".85"/>
+        <ellipse cx="30" cy="26" rx="2.5" ry="5.5" fill="#ff9a3c" opacity=".9"/>
+      </g>
+      <line x1="30" y1="30" x2="30" y2="37" stroke="#666" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M21 37 Q20 55 21 110 Q30 115 39 110 Q40 55 39 37 Z" fill="#f8ddc8"/>
+      <path d="M21 37 Q30 43 39 37" fill="#ffeedd"/>
+      <path d="M21 62 Q18 68 20 74" stroke="#f0c8b0" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M39 78 Q42 84 40 90" stroke="#f0c8b0" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <p class="p1-label fade-in" style="animation-delay:.2s">✦ &nbsp; a surprise awaits &nbsp; ✦</p>
+  <h1 class="p1-title fade-in" style="animation-delay:.35s">Something<br/>special for you</h1>
+  <p class="p1-sub fade-in" style="animation-delay:.5s">Light a candle, take a breath.<br/>This page was made just for you. 🌹</p>
+</div>
+
+<!-- SECRET DOT -->
+<button id="secret-dot" onclick="openPw()"></button>
+
+<!-- PASSWORD MODAL -->
+<div id="pw-modal">
+  <div class="pw-box">
+    <h3>🕯️ Enter</h3>
+    <p>Type the secret password to unlock your special surprise</p>
+    <input type="password" id="pw-in" placeholder="••••••••" maxlength="24" onkeydown="if(event.key==='Enter')checkPw()"/>
+    <p class="pw-err" id="pw-err"></p>
+    <button class="pw-go" onclick="checkPw()">Unlock ✦</button>
+    <button class="pw-cancel" onclick="closePw()">close</button>
+  </div>
+</div>
+
+<!-- ══ P3: BIRTHDAY + PHOTO ═══════════════ -->
+<div class="page" id="p3">
+  <div class="photo-ring fade-in">
+    <div class="photo-placeholder" id="main-photo-ph">🎂</div>
+    <!-- TO ADD PHOTO: replace the div above with: <img src="YOUR_PHOTO_URL" style="position:absolute;inset:6px;border-radius:50%;object-fit:cover;z-index:2;"> -->
+  </div>
+  <p class="bday-label fade-in" style="animation-delay:.15s">✦ &nbsp; Happy Birthday &nbsp; ✦</p>
+  <h1 class="bday-name fade-in" id="show-name" style="animation-delay:.3s">Sneha</h1>
+  <div class="thin-line fade-in" style="animation-delay:.45s"></div>
+  <p class="bday-msg fade-in" id="show-msg" style="animation-delay:.6s">
+    You walked into my life and made it a thousand times more beautiful. Today the whole universe celebrates you — and so do I, with everything I have. Happy Birthday, my favourite person. 🌸
+  </p>
+  <p class="from-sig fade-in" style="animation-delay:.75s" id="show-from">— with all my love</p>
+  <button class="next-btn fade-in" style="animation-delay:.9s" onclick="goTo('p4')">Continue ✦</button>
+</div>
+
+<!-- ══ P4: SCRAPBOOK ═══════════════════════ -->
+<div class="page" id="p4">
+  <h2 class="scrap-title fade-in">Our Memories 📸</h2>
+  <p class="scrap-sub fade-in" style="animation-delay:.2s">Every photo, a feeling I never want to forget</p>
+  <div class="scrap-grid" id="scrap-grid">
+    <!-- MEMORY CARDS — edit emoji/caption/photo below -->
+  </div>
+  <button class="next-btn" style="margin-top:2rem;" onclick="goTo('p5')">Pop some balloons! 🎈</button>
+</div>
+
+<!-- ══ P5: BALLOON POPPING ═════════════════ -->
+<div class="page" id="p5">
+  <h2 class="balloon-title fade-in">Pop a Balloon! 🎈</h2>
+  <p class="balloon-sub fade-in" style="animation-delay:.2s">Each one holds a reason you're so special</p>
+  <div class="balloons-wrap" id="balloons-wrap"></div>
+  <p class="balloon-progress fade-in" id="balloon-progress">Tap the balloons!</p>
+  <button class="next-btn" id="balloon-next" style="visibility:hidden;" onclick="goTo('p6')">Next adventure 🎜</button>
+</div>
+
+<!-- ══ P6: TREASURE HUNT ═══════════════════ -->
+<div class="page" id="p6">
+  <h2 class="hunt-title fade-in">💌 Treasure Hunt</h2>
+  <p class="hunt-sub fade-in" style="animation-delay:.15s">5 clues · 3 chances each · can you crack them all?</p>
+
+  <div class="clue-card fade-in" style="animation-delay:.3s">
+    <p class="clue-num" id="clue-num">CLUE 1 OF 5</p>
+    <p class="clue-text" id="clue-text"></p>
+
+    <!-- chances hearts -->
+    <div class="chances-row" id="chances-row">
+      <span class="heart" id="h0">❤️</span>
+      <span class="heart" id="h1">❤️</span>
+      <span class="heart" id="h2">❤️</span>
+    </div>
+
+    <!-- typed answer -->
+    <div id="typed-area" style="display:none;">
+      <input type="text" id="clue-input" class="clue-input" placeholder="Type your answer…" autocomplete="off"/>
+      <button class="clue-btn" id="submit-typed" onclick="checkTyped()">Check ✦</button>
+    </div>
+
+    <!-- multiple choice -->
+    <div id="mc-area" style="display:none;">
+      <div class="mc-options" id="mc-options"></div>
+    </div>
+
+    <!-- feedback -->
+    <p class="clue-feedback" id="clue-feedback"></p>
+  </div>
+
+  <!-- task card (shown only if they fail ≥1 clue) -->
+  <div class="task-card" id="task-card" style="display:none;">
+    <p class="task-label">⚠️ You missed some clues! Complete this task first:</p>
+    <p class="task-text" id="task-text">
+      <!-- ✏️ EDIT YOUR TASK HERE -->
+      Send me a voice note right now singing "Happy Birthday" to yourself! 🎤😂
+    </p>
+    <button class="clue-btn" style="margin-top:1rem;" onclick="goTo('p7')">Done! Open my gift 🎁</button>
+  </div>
+
+  <div class="clue-dots" id="clue-dots"></div>
+</div>
+
+<!-- ══ P7: CONSTELLATION + SCROLL ══════════ -->
+<div class="page" id="p7">
+  <canvas id="star-canvas"></canvas>
+  <div class="const-content fade-in">
+    <h2 class="const-title">Your Birthday Sky 🌌</h2>
+    <p class="const-sub">The stars on the night you were born</p>
+    <div class="star-map" id="star-map"></div>
+
+    <div class="royal-scroll">
+      <div class="scroll-top"></div>
+      <div class="scroll-seal">🔮</div>
+      <p class="scroll-decree">
+        By the light of a thousand stars and the turning of the universe itself, it is hereby declared that
+        <span class="scroll-name" id="scroll-name">Sneha</span>
+        is one of the rarest souls to have graced this earth. Born on a day the stars aligned perfectly, she carries within her a light that no darkness can ever touch. This is not just a birthday — this is a celebration of a soul the world is lucky to have.
+      </p>
+      <p class="scroll-sig" id="scroll-sig">— sealed with love, forever 🌟</p>
+      <div class="scroll-bottom"></div>
+    </div>
+    <button class="next-btn" style="margin-top:1.5rem;" onclick="goTo('p8')">Almost there 🎁</button>
+  </div>
+</div>
+
+<!-- ══ P8: REAL GIFT ════════════════════════ -->
+<div class="page" id="p8">
+  <h2 class="gift-title fade-in">Your Real Gift 🎁</h2>
+  <p class="gift-sub fade-in" style="animation-delay:.2s">Tap the box to reveal it...</p>
+  <div class="gift-box-wrap fade-in" style="animation-delay:.4s" onclick="revealGift()">
+    <span class="gift-box" id="gift-emoji">🎁</span>
+    <p class="tap-hint" id="tap-hint">tap to open</p>
+  </div>
+  <div class="gift-reveal" id="gift-reveal">
+    <h3>🎉 Surprise!</h3>
+    <!-- EDIT YOUR REAL GIFT MESSAGE BELOW -->
+    <p id="gift-msg">This is where you describe the real gift you've prepared for them! Maybe it's a dinner, a trip, a handmade gift — whatever it is, write it here and make it sound exciting! 🌟</p>
+  </div>
+  <button class="next-btn" style="margin-top:1.5rem;display:none;" id="gift-next" onclick="goTo('p9')">One last thing... 🌙</button>
+</div>
+
+<!-- ══ P9: ENDING ═══════════════════════════ -->
+<div class="page" id="p9">
+  <canvas id="end-canvas"></canvas>
+  <div class="ending-inner fade-in">
+    <p class="end-greeting">✦ &nbsp; always & forever &nbsp; ✦</p>
+    <h1 class="end-name" id="end-name">Happy Birthday</h1>
+    <div class="end-line"></div>
+    <p class="end-quote" id="end-quote">
+      "The world is a little more magical, a little more warm, and a little more worth it — simply because you exist in it."
+    </p>
+    <p class="end-sig" id="end-sig">— made with love, just for you 🌙</p>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   🎨 PERSONALISE YOUR WISHES HERE
+══════════════════════════════════════════════ */
+const DATA = {
+  /* ── FRIEND ── */
+  "friend123": {
+    name:    "Sneha",          // Their name
+    msg:     "You walked into my life and made it a thousand times more beautiful. Today the whole universe celebrates you — and so do I, with everything I have. Happy Birthday, my favourite person. 🌸",
+    from:    "— your best friend, always",
+    gift:    "We're going on that trip you always talked about! Pack your bags — this is happening! ✈️🌴",
+    sig:     "— sealed with love, forever 🌟",
+    quote:   "\"The world is a little more magical, a little more warm — simply because you exist in it.\"",
+    endsig:  "— made with love, just for you 🌙",
+    endname: "Happy Birthday, Sneha",
+  },
+  /* ── COUSIN ── */
+  "cousin456": {
+    name:    "Riya",
+    msg:     "Growing up with you has been the greatest adventure of my life. You are not just family — you are one of my favourite humans. Happy Birthday! 🌷",
+    from:    "— your favourite cousin 😄",
+    gift:    "We're having our own little cousin party — just us! Movie night, your favourite food, and zero adulting. 🎬🍕",
+    sig:     "— always your family, always your friend 💛",
+    quote:   "\"Some bonds are written in the stars — ours was written in the very best ink.\"",
+    endsig:  "— love you forever, your cousin 🌙",
+    endname: "Happy Birthday, Riya",
+  },
+  /* ── PARENT ── */
+  "parent789": {
+    name:    "Amma",
+    msg:     "There are no words big enough to thank you for your endless love. Everything I am, I owe to you. Today I just want you to feel as loved as you make me feel every single day. 💐",
+    from:    "— with all my heart, always",
+    gift:    "Today you do nothing. Absolutely nothing. I'm taking care of everything — just rest and let yourself be celebrated. 💆‍♀️✨",
+    sig:     "— your child, forever grateful 💛",
+    quote:   "\"A mother's love is the closest thing to a miracle this world has ever seen.\"",
+    endsig:  "— always your child, always grateful 🌙",
+    endname: "Happy Birthday, Amma",
+  }
+};
+
+/* ── MEMORIES — add your own! ── */
+const MEMORIES = [
+  { emoji:"📸", caption:"That day we laughed till we cried" },
+  { emoji:"🌅", caption:"Our favourite sunset" },
+  { emoji:"🎂", caption:"Last year's birthday chaos 😂" },
+  { emoji:"🛣️", caption:"The road trip we'll never forget" },
+  { emoji:"☕", caption:"Our endless coffee chats" },
+  { emoji:"🌸", caption:"The day everything felt perfect" },
+];
+// To add a real photo: { photo:"YOUR_IMAGE_URL", caption:"Your caption" }
+
+/* ── BALLOON REASONS ── */
+const BALLOON_REASONS = [
+  "Your smile lights up every room ✨",
+  "Your heart is pure gold 💛",
+  "You make hard days easier 🌈",
+  "Your laugh is contagious 😂",
+  "You never give up on people 💪",
+  "You are irreplaceable 🌟",
+];
+
+const BALLOON_COLORS = ["#e87a9a","#9a7ae8","#7ab0e8","#e8c97a","#7ae8b0","#e8907a"];
+
+/* ── TREASURE CLUES ────────────────────────────────────────────────────
+   type: "typed"  → they type the answer. Set `answer` (lowercase match)
+   type: "mc"     → multiple choice.  Set `options` array & `correct` index
+   Each clue: question, type, answer/options/correct
+──────────────────────────────────────────────────────────────────────── */
+const CLUES = [
+  {
+    text: "I come once a year, bring cake and cheer. What am I? 🎂",
+    type: "mc",
+    options: ["A holiday", "A Birthday", "A surprise party", "A festival"],
+    correct: 1   // index of correct option (0-based)
+  },
+  {
+    text: "What is the first letter of my name? (the person who made this for you!)",
+    type: "typed",
+    answer: "s"  // ✏️ change to first letter of YOUR name, lowercase
+  },
+  {
+    text: "Which of these best describes our bond? 💕",
+    type: "mc",
+    options: ["Just friends", "Strangers", "Irreplaceable to each other", "Neighbours"],
+    correct: 2
+  },
+  {
+    text: "How many years have we known each other? Type a number! 🤔",
+    type: "typed",
+    answer: "3"  // ✏️ change to the real number of years
+  },
+  {
+    text: "Last one! What emotion do you feel right now, in one word? 😊 (Hint: any answer works — this one is just for you!)",
+    type: "typed",
+    answer: null  // null = any answer is accepted!
+  },
+];
+
+/* ═══════════════════════════════════════════ */
+
+let currentWish = null;
+let clueIndex = 0;
+let balloonPopped = 0;
+let chancesLeft = 3;
+let allCorrect = true;  // tracks if player got every clue right
+
+/* ── PASSWORD ── */
+function openPw(){
+  document.getElementById('pw-modal').classList.add('open');
+  document.getElementById('pw-in').value='';
+  document.getElementById('pw-err').textContent='';
+  setTimeout(()=>document.getElementById('pw-in').focus(),100);
+}
+function closePw(){ document.getElementById('pw-modal').classList.remove('open'); }
+function checkPw(){
+  const v = document.getElementById('pw-in').value.trim();
+  if(DATA[v]){
+    currentWish = DATA[v];
+    closePw();
+    applyWish();
+    goTo('p3');
+  } else {
+    document.getElementById('pw-err').textContent='✗ Wrong password — try again';
+    document.getElementById('pw-in').value='';
+    document.getElementById('pw-in').focus();
+  }
+}
+
+function applyWish(){
+  const w = currentWish;
+  setText('show-name', w.name);
+  setText('show-msg', w.msg);
+  setText('show-from', w.from);
+  setText('scroll-name', w.name);
+  setText('scroll-sig', w.sig);
+  setText('gift-msg', w.gift);
+  setText('end-name', w.endname || 'Happy Birthday');
+  setText('end-quote', w.quote);
+  setText('end-sig', w.endsig);
+}
+function setText(id,val){ const el=document.getElementById(id); if(el) el.textContent=val; }
+
+/* ── PAGE NAV ── */
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='p4') buildScrapbook();
+  if(id==='p5') buildBalloons();
+  if(id==='p6') buildClues();
+  if(id==='p7') buildStarMap(); buildEndStars('star-canvas',true);
+  if(id==='p9') buildEndStars('end-canvas',false);
+}
+
+/* ── SCRAPBOOK ── */
+function buildScrapbook(){
+  const grid = document.getElementById('scrap-grid');
+  if(grid.children.length) return;
+  MEMORIES.forEach((m,i)=>{
+    const pol = document.createElement('div');
+    pol.className='polaroid';
+    const rot = (Math.random()-0.5)*12;
+    pol.style.transform=`rotate(${rot}deg)`;
+    pol.style.animationDelay=`${i*0.1}s`;
+    pol.innerHTML=`
+      <div class="pol-img">${m.photo?`<img src="${m.photo}" alt="memory"/>`:`<span style="font-size:2.5rem">${m.emoji||'📸'}</span>`}</div>
+      <p class="pol-cap">${m.caption}</p>
+    `;
+    grid.appendChild(pol);
+  });
+}
+
+/* ── BALLOONS ── */
+function buildBalloons(){
+  const wrap = document.getElementById('balloons-wrap');
+  if(wrap.children.length) return;
+  balloonPopped = 0; // reset counter
+  const prog=document.getElementById('balloon-progress');
+  if(prog) prog.textContent='Tap the balloons!';
+  const nxt=document.getElementById('balloon-next');
+  if(nxt) nxt.style.visibility='hidden';
+  BALLOON_REASONS.forEach((reason,i)=>{
+    const div=document.createElement('div');
+    div.className='balloon';
+    div.innerHTML=`
+      <svg viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="45" rx="35" ry="40" fill="${BALLOON_COLORS[i]}" opacity=".9"/>
+        <ellipse cx="38" cy="30" rx="10" ry="12" fill="rgba(255,255,255,.25)"/>
+        <path d="M45 85 Q43 95 45 105 Q47 95 45 85" stroke="${BALLOON_COLORS[i]}" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="pop-text">${reason}</div>
+    `;
+    div.onclick=()=>popBalloon(div);
+    wrap.appendChild(div);
+  });
+}
+function popBalloon(el){
+  if(!el) return;
+  if(el.classList && el.classList.contains('popped')) return;
+  if(el.classList) el.classList.add('popped');
+  balloonPopped++;
+  const total=BALLOON_REASONS.length;
+  const prog=document.getElementById('balloon-progress');
+  if(prog) prog.textContent=`${balloonPopped} of ${total} opened! 🎉`;
+  if(balloonPopped===total){
+    if(prog) prog.textContent='You found them all! 🎉✨';
+    const nxt=document.getElementById('balloon-next');
+    if(nxt) nxt.style.visibility='visible';
+  }
+  launchMiniConfetti(el);
+}
+function launchMiniConfetti(el){
+  const rect=el.getBoundingClientRect();
+  for(let i=0;i<12;i++){
+    const c=document.createElement('div');
+    c.style.cssText=`position:fixed;left:${rect.left+rect.width/2}px;top:${rect.top+rect.height/2}px;
+      width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:999;
+      background:${BALLOON_COLORS[Math.floor(Math.random()*BALLOON_COLORS.length)]};
+      transition:all .6s ease-out;transform:translate(0,0);opacity:1;`;
+    document.body.appendChild(c);
+    setTimeout(()=>{
+      c.style.transform=`translate(${(Math.random()-0.5)*120}px,${(Math.random()-1)*120}px)`;
+      c.style.opacity='0';
+    },10);
+    setTimeout(()=>c.remove(),700);
+  }
+}
+
+/* ── TREASURE HUNT ── */
+function buildClues(){
+  clueIndex  = 0;
+  allCorrect = true;
+  document.getElementById('task-card').style.display = 'none';
+  // dots
+  const dots = document.getElementById('clue-dots');
+  dots.innerHTML = '';
+  CLUES.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className = 'clue-dot'; d.id = 'dot-'+i;
+    dots.appendChild(d);
+  });
+  renderClue(0);
+}
+
+function renderClue(i){
+  chancesLeft = 3;
+  resetHearts();
+  document.getElementById('clue-num').textContent = 'CLUE '+(i+1)+' OF '+CLUES.length;
+  document.getElementById('clue-text').textContent = CLUES[i].text;
+  document.getElementById('clue-feedback').textContent = '';
+  document.getElementById('clue-feedback').className = 'clue-feedback';
+
+  const typedArea = document.getElementById('typed-area');
+  const mcArea    = document.getElementById('mc-area');
+  const inp       = document.getElementById('clue-input');
+
+  if(CLUES[i].type === 'typed'){
+    typedArea.style.display = 'block';
+    mcArea.style.display    = 'none';
+    if(inp){ inp.value = ''; inp.disabled = false; setTimeout(()=>inp.focus(), 200); }
+  } else {
+    typedArea.style.display = 'none';
+    mcArea.style.display    = 'block';
+    buildMC(i);
+  }
+}
+
+function buildMC(i){
+  const wrap = document.getElementById('mc-options');
+  wrap.innerHTML = '';
+  CLUES[i].options.forEach((opt, idx)=>{
+    const b = document.createElement('button');
+    b.className = 'mc-btn';
+    b.textContent = opt;
+    b.onclick = ()=> checkMC(i, idx, b);
+    wrap.appendChild(b);
+  });
+}
+
+function checkMC(clueI, chosen, btn){
+  const clue = CLUES[clueI];
+  const btns = document.querySelectorAll('.mc-btn');
+  if(chosen === clue.correct){
+    btns.forEach((b,idx)=>{ if(idx===chosen) b.classList.add('correct'); });
+    showFeedback('✅ Correct! Well done! 🎉','good');
+    btns.forEach(b=>b.onclick=null);
+    setTimeout(()=> advanceClue(clueI, true), 1000);
+  } else {
+    btn.classList.add('wrong');
+    btn.onclick = null;
+    loseHeart(clueI, false);
+  }
+}
+
+function checkTyped(){
+  const clueI = clueIndex;
+  const clue  = CLUES[clueI];
+  const val   = (document.getElementById('clue-input').value||'').trim().toLowerCase();
+  if(!val) return;
+
+  // null answer = accept anything
+  if(clue.answer === null){
+    showFeedback('💛 Beautiful answer! Moving on…','good');
+    setTimeout(()=> advanceClue(clueI, true), 900);
+    return;
+  }
+  if(val === clue.answer.toLowerCase()){
+    showFeedback('✅ Correct! 🎉','good');
+    setTimeout(()=> advanceClue(clueI, true), 900);
+  } else {
+    document.getElementById('clue-input').value = '';
+    loseHeart(clueI, true);
+  }
+}
+
+// handle Enter key in input
+document.addEventListener('keydown', function(e){
+  if(e.key==='Enter' && document.getElementById('typed-area').style.display !== 'none'){
+    checkTyped();
+  }
+});
+
+function loseHeart(clueI, isTyped){
+  chancesLeft--;
+  allCorrect = false;
+  const heartIdx = 2 - chancesLeft; // h0 first lost, h2 last
+  const heartEl = document.getElementById('h'+heartIdx);
+  if(heartEl) heartEl.classList.add('lost');
+
+  if(chancesLeft <= 0){
+    // disable further input
+    const inp = document.getElementById('clue-input');
+    if(inp) inp.disabled = true;
+    document.querySelectorAll('.mc-btn').forEach(b=>b.onclick=null);
+    showFeedback('💔 No more chances — moving on!','skip');
+    setTimeout(()=> advanceClue(clueI, false), 1300);
+  } else {
+    showFeedback('❌ Not quite! '+chancesLeft+' chance'+(chancesLeft>1?'s':'')+' left…','bad');
+    // re-enable typed input for next attempt
+    const inp = document.getElementById('clue-input');
+    if(inp) inp.disabled = false;
+  }
+}
+
+function resetHearts(){
+  [0,1,2].forEach(i=>{
+    const h = document.getElementById('h'+i);
+    if(h) h.classList.remove('lost');
+  });
+}
+
+function showFeedback(msg, type){
+  const el = document.getElementById('clue-feedback');
+  if(!el) return;
+  el.textContent = msg;
+  el.className   = 'clue-feedback '+type;
+}
+
+function advanceClue(i, wasCorrect){
+  const dot = document.getElementById('dot-'+i);
+  if(dot){
+    dot.classList.add('done');
+    if(wasCorrect) dot.style.background = '#6ddc6d';   // green = correct
+    else           dot.style.background = '#e87a7a';   // red = skipped
+  }
+
+  const next = i + 1;
+  if(next < CLUES.length){
+    clueIndex = next;
+    renderClue(next);
+  } else {
+    // All 5 clues done
+    const clueCard = document.querySelector('.clue-card');
+    if(clueCard) clueCard.style.opacity = '0.4';
+    if(allCorrect){
+      // Perfect score → skip task, go straight to mini gift
+      showFeedback('🏆 Perfect score! You earned it — going straight to your gift!','good');
+      setTimeout(()=> goTo('p7'), 1500);
+    } else {
+      // Missed at least one → show task first
+      const taskCard = document.getElementById('task-card');
+      if(taskCard){
+        taskCard.style.display = 'block';
+        setTimeout(()=> taskCard.scrollIntoView({behavior:'smooth',block:'center'}), 200);
+      }
+    }
+  }
+}
+
+function updateDots(){
+  CLUES.forEach((_,i)=>{
+    const dot = document.getElementById('dot-'+i);
+    if(dot && i < clueIndex) dot.classList.add('done');
+  });
+}
+
+/* ── STAR MAP ── */
+function buildStarMap(){
+  const map=document.getElementById('star-map');
+  if(map.children.length>0) return;
+  const stars=[
+    [50,30],[70,50],[55,70],[30,60],[20,35],[75,20],[40,80],
+    [85,55],[60,15],[25,75],[45,45],[65,85],[15,55],[80,75],[35,25]
+  ];
+  stars.forEach(([x,y])=>{
+    const s=document.createElement('div');
+    s.className='star-dot';
+    const sz=Math.random()*3+1;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${x}%;top:${y}%;
+      animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*2}s;
+      box-shadow:0 0 ${sz*2}px #fff;`;
+    map.appendChild(s);
+  });
+  // constellation lines
+  [[0,1],[1,2],[2,3],[3,4],[4,0],[5,6],[6,7]].forEach(([a,b])=>{
+    const ax=stars[a][0],ay=stars[a][1],bx=stars[b][0],by=stars[b][1];
+    const len=Math.sqrt((bx-ax)**2+(by-ay)**2);
+    const angle=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+    const line=document.createElement('div');
+    line.className='constellation-line';
+    line.style.cssText=`left:${ax}%;top:${ay}%;width:${len}%;height:1px;transform:rotate(${angle}deg);`;
+    map.appendChild(line);
+  });
+}
+
+/* ── GIFT REVEAL ── */
+function revealGift(){
+  const emoji=document.getElementById('gift-emoji');
+  const reveal=document.getElementById('gift-reveal');
+  const hint=document.getElementById('tap-hint');
+  if(reveal.style.display==='block') return;
+  emoji.style.transition='all .4s';emoji.style.transform='scale(1.5)';emoji.style.opacity='0';
+  hint.style.display='none';
+  setTimeout(()=>{
+    emoji.style.display='none';
+    reveal.style.display='block';
+    document.getElementById('gift-next').style.display='inline-block';
+  },400);
+}
+
+/* ── END STARS / SHOOTING STARS ── */
+function buildEndStars(canvasId, withShooting){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  function resize(){ canvas.width=innerWidth; canvas.height=innerHeight; }
+  resize(); window.addEventListener('resize',resize);
+  const stars=Array.from({length:180},()=>({
+    x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+    r:Math.random()*1.5+.3, a:Math.random(), da:(Math.random()*.02+.005)*(Math.random()>.5?1:-1)
+  }));
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s=>{
+      s.a+=s.da; if(s.a>1||s.a<0) s.da*=-1;
+      ctx.globalAlpha=s.a*.8;
+      ctx.fillStyle='#fff';
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+  if(withShooting){
+    setInterval(()=>{
+      const el=document.createElement('div');
+      el.className='shooting-star';
+      el.style.cssText=`left:${Math.random()*60}%;top:${Math.random()*40}%;animation-duration:${1+Math.random()}s;animation-delay:0s;`;
+      document.getElementById('p7').appendChild(el);
+      setTimeout(()=>el.remove(),2000);
+    },2500);
+  }
+}
+
+/* ── BOKEH BACKGROUND ── */
+(function bgOrbs(){
+  const canvas=document.getElementById('bg-canvas');
+  const ctx=canvas.getContext('2d');
+  function r(){ canvas.width=innerWidth; canvas.height=innerHeight; }
+  r(); window.addEventListener('resize',r);
+  const orbs=Array.from({length:14},()=>({
+    x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+    rad:Math.random()*80+20,
+    vx:(Math.random()-.5)*.2, vy:(Math.random()-.5)*.15,
+    a:Math.random()*.12+.03, hue:Math.random()>.5?30:340
+  }));
+  (function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    orbs.forEach(o=>{
+      o.x+=o.vx; o.y+=o.vy;
+      if(o.x<-o.rad) o.x=canvas.width+o.rad;
+      if(o.x>canvas.width+o.rad) o.x=-o.rad;
+      if(o.y<-o.rad) o.y=canvas.height+o.rad;
+      if(o.y>canvas.height+o.rad) o.y=-o.rad;
+      const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.rad);
+      g.addColorStop(0,`hsla(${o.hue},70%,60%,${o.a})`);
+      g.addColorStop(1,'transparent');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,o.rad,0,Math.PI*2);ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ── PETALS ── */
+['🌸','🌹','✨','💫','🌺','❤️','🕯️','🌷'].forEach((e,i)=>{
+  const el=document.createElement('span');
+  el.className='petal'; el.textContent=e;
+  el.style.cssText=`left:${6+Math.random()*88}%;top:-30px;font-size:${.85+Math.random()*.9}rem;
+    animation-duration:${10+Math.random()*14}s;animation-delay:${i*1.3+Math.random()*4}s;`;
+  document.body.appendChild(el);
+});
+
+/* ── MUSIC ── */
+// Soft music using Web Audio API (no external file needed)
+window.addEventListener('click', function startMusic(){
+  try{
+    const ctx2=new (window.AudioContext||window.webkitAudioContext)();
+    function playNote(freq,start,dur,vol=0.04){
+      const o=ctx2.createOscillator(), g=ctx2.createGain();
+      o.connect(g); g.connect(ctx2.destination);
+      o.type='sine'; o.frequency.value=freq;
+      g.gain.setValueAtTime(0,ctx2.currentTime+start);
+      g.gain.linearRampToValueAtTime(vol,ctx2.currentTime+start+0.1);
+      g.gain.linearRampToValueAtTime(0,ctx2.currentTime+start+dur);
+      o.start(ctx2.currentTime+start); o.stop(ctx2.currentTime+start+dur+0.1);
+    }
+    // gentle lullaby-style melody
+    const melody=[
+      [523,0,1],[659,1.2,1],[784,2.4,1.2],[659,3.8,1],
+      [523,5,1.5],[440,6.8,1],[523,8,2],[392,10.5,1.5],
+      [440,12.5,1],[523,14,1],[659,15.5,1.5],[784,17.5,2],
+    ];
+    melody.forEach(([f,s,d])=>playNote(f,s,d,0.04));
+    // soft bass drone
+    [130,146,130,146].forEach((f,i)=>playNote(f,i*5,5,.025));
+    setTimeout(()=>startMusic(),20000);
+  }catch(e){}
+  window.removeEventListener('click',startMusic);
+},{once:true});
+</script>
+</body>
+</html>
